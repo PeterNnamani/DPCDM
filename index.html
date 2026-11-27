@@ -75,24 +75,20 @@
 
                 <div class="hero-card reveal" aria-label="Donation highlight card">
                     <div class="card-image-wrap">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%27S_PROJECT_IN_NIGERIA_7.jpg"
-                            alt="Nigerian children receiving school supplies through CEE-HOPE's outreach to schools and orphanages"
-                            fetchpriority="high" decoding="async" />
+                        <img src="./christmas-magic.jpeg"
+                            alt="Christmas Magic 2.0 campaign poster inviting support for children across orphanages in Nigeria"
+                            fetchpriority="high" decoding="async" width="404" height="296" />
                     </div>
                     <div class="card-info">
-                        <span class="tag">Home of hope</span>
-                        <h3>Every gift changes a life.</h3>
-                        <p>Help fund meals, school fees, healthcare, and safe housing for children in need.</p>
-                        <div class="progress-box">
-                            <div class="progress-header">
-                                <span>Goal this month</span>
-                                <strong>$25,000</strong>
-                            </div>
-                            <div class="progress-bar">
-                                <span></span>
-                            </div>
-                            <small>68% of goal reached</small>
+                        <span class="tag">Christmas Magic 2.0 · This December</span>
+                        <h3>Help children thrive beyond a meal.</h3>
+                        <p>Help us raise $25,000 to support over 5,000 children across orphanages in Nigeria with food, safe shelter, education, and essential amenities.</p>
+                        <div class="campaign-deadline">
+                            <span>Donations accepted through</span>
+                            <strong>December 25, 2026</strong>
                         </div>
+                        <button class="btn btn-primary campaign-cta campaign-read-more" type="button"
+                            aria-haspopup="dialog" aria-controls="campaignModal">Read more</button>
                     </div>
                 </div>
             </div>
@@ -256,24 +252,6 @@
                     </div>
                     <button class="gallery-arrow gallery-next" type="button" aria-label="Next image">&#8250;</button>
                 </div>
-                <p class="image-credit">
-                    Photos by CEE-HOPE:
-                    <a href="https://commons.wikimedia.org/w/index.php?curid=49665994" target="_blank"
-                        rel="noopener noreferrer">playtime</a>,
-                    <a href="https://commons.wikimedia.org/w/index.php?curid=49666002" target="_blank"
-                        rel="noopener noreferrer">books</a>,
-                    <a href="https://commons.wikimedia.org/w/index.php?curid=49666005" target="_blank"
-                        rel="noopener noreferrer">creative workshop</a>,
-                    <a href="https://commons.wikimedia.org/w/index.php?curid=49666007" target="_blank"
-                        rel="noopener noreferrer">school visit</a>,
-                    <a href="https://commons.wikimedia.org/w/index.php?curid=49667764" target="_blank"
-                        rel="noopener noreferrer">education campaign</a>, and
-                    <a href="https://commons.wikimedia.org/w/index.php?curid=49667772" target="_blank"
-                        rel="noopener noreferrer">community event</a>,
-                    via Wikimedia Commons under
-                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"
-                        rel="noopener noreferrer">CC BY-SA 4.0</a>.
-                </p>
             </div>
         </section>
 
@@ -298,6 +276,8 @@
                         <select id="donationCurrency" name="donationCurrency">
                             <option value="NGN">Nigerian naira (NGN)</option>
                             <option value="USD">US dollar (USD)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                            <option value="GBP">British pound (GBP)</option>
                         </select>
                         <label class="amount-label" for="donationAmount">Enter donation amount</label>
                         <div class="amount-input-wrap">
@@ -423,6 +403,76 @@
         </section>
     </main>
 
+    <div class="campaign-modal" id="campaignModal" aria-hidden="true" inert hidden>
+        <div class="campaign-modal-backdrop" data-campaign-close="true"></div>
+        <article class="campaign-dialog" role="dialog" aria-modal="true" aria-labelledby="campaign-modal-title"
+            tabindex="-1">
+            <button class="campaign-modal-close" type="button" aria-label="Close campaign story"
+                data-campaign-close="true">×</button>
+            <figure class="campaign-story-visual">
+                <img class="campaign-story-image" src="./christmas-magic.jpeg"
+                    alt="Safe Heaven Children Center's Christmas Magic 2.0 campaign poster" decoding="async" />
+                <figcaption class="campaign-image-credit">
+                    Campaign image supplied by Safe Heaven Children Center ·
+                    <a href="./christmas-magic.jpeg" target="_blank" rel="noopener noreferrer">view image</a>
+                </figcaption>
+                <div class="campaign-story-heading">
+                    <p class="eyebrow">A story of childhood, care, and possibility</p>
+                    <h2 id="campaign-modal-title">Every child needs more than a meal.</h2>
+                </div>
+            </figure>
+
+            <div class="campaign-story-content">
+                <div class="campaign-story-copy">
+                    <h3>When basic needs go unmet, every part of childhood is affected</h3>
+                    <p>
+                        Hunger, insecurity, unsafe shelter, and barriers to education can overlap in a
+                        child's life. UNICEF Nigeria estimates that <strong>2 million children</strong>
+                        suffer from severe acute malnutrition, and reports that <strong>about 10.5 million
+                        children aged 5–14</strong> are out of school. Its child-protection programme also
+                        describes violence as a reality for many children. These national figures do not
+                        describe every child's experience, but they show why children need practical,
+                        dependable support in more than one area of life.
+                    </p>
+                    <p>
+                        The need is bigger than one meal. Children need nourishing food, a safe place to
+                        sleep, access to learning, and everyday amenities that support health and dignity.
+                        Wikipedia's overview of education in Nigeria also describes regional and economic
+                        differences that can shape a child's access to learning.
+                    </p>
+                    <p>
+                        Christmas Magic 2.0 aims to support children across several orphanages in Nigeria.
+                        Together, we can help strengthen the care around each child—not just for a day,
+                        but in ways that support safety, learning, and a brighter future.
+                    </p>
+                    <div class="campaign-sources" aria-label="Story references">
+                        <span>Read more:</span>
+                        <a href="https://en.wikipedia.org/wiki/Education_in_Nigeria" target="_blank"
+                            rel="noopener noreferrer">Wikipedia: Education in Nigeria</a>
+                        <a href="https://www.unicef.org/nigeria/education" target="_blank"
+                            rel="noopener noreferrer">UNICEF Nigeria: Education</a>
+                        <a href="https://www.unicef.org/nigeria/nutrition" target="_blank"
+                            rel="noopener noreferrer">UNICEF Nigeria: Nutrition</a>
+                        <a href="https://www.unicef.org/nigeria/child-protection" target="_blank"
+                            rel="noopener noreferrer">UNICEF Nigeria: Child protection</a>
+                    </div>
+                </div>
+
+                <aside class="campaign-goal-card" aria-label="Christmas Magic 2.0 donation campaign">
+                    <p class="eyebrow">Christmas Magic 2.0</p>
+                    <h3>Our goal: $25,000</h3>
+                    <p>Support over 5,000 children across several orphanages with food, safe shelter, education, and essential amenities.</p>
+                    <div class="campaign-goal-date">
+                        <span>Giving period ends</span>
+                        <strong>December 25, 2026</strong>
+                    </div>
+                    <p class="campaign-giving-note">Donations for this campaign are accepted through December 25.</p>
+                    <a class="btn btn-primary campaign-donate-link" href="#donate">Make a donation</a>
+                </aside>
+            </div>
+        </article>
+    </div>
+
     <div class="paystack-modal" id="paystackModal" aria-hidden="true" inert>
         <div class="paystack-modal-backdrop" data-close-modal="true"></div>
         <div class="paystack-modal-card" role="dialog" aria-modal="true" aria-labelledby="payment-title"
@@ -472,40 +522,64 @@
                     </form>
                 </div>
 
-                <section class="donation-modal-panel usd-transfer-panel" id="usdTransferPanel" hidden
-                    aria-labelledby="usd-transfer-title">
-                    <h4 id="usd-transfer-title">Send a USD bank transfer</h4>
+                <section class="donation-modal-panel usd-transfer-panel" id="bankTransferPanel" hidden
+                    aria-labelledby="bank-transfer-title">
+                    <h4 id="bank-transfer-title">Send a bank transfer</h4>
                     <p class="modal-intro">
-                        Use your bank's secure transfer service to send your donation in U.S. dollars.
+                        Use your bank's secure transfer service to send your donation.
                     </p>
                     <div class="transfer-amount">
                         <span>Your donation</span>
-                        <strong id="usdDonationAmount">Choose any amount</strong>
+                        <strong id="transferDonationAmount">Choose any amount</strong>
                     </div>
                     <dl class="bank-detail-list">
-                        <div>
-                            <dt>Bank name</dt>
-                            <dd>Lead Bank</dd>
+                        <div data-bank-detail="beneficiary" hidden>
+                            <dt>Beneficiary name</dt>
+                            <dd><span id="bankBeneficiary"></span></dd>
                         </div>
-                        <div>
+                        <div data-bank-detail="bankName" hidden>
+                            <dt>Bank name</dt>
+                            <dd><span id="bankName"></span></dd>
+                        </div>
+                        <div data-bank-detail="bankAddress" hidden>
+                            <dt>Bank address</dt>
+                            <dd><span id="bankAddress"></span></dd>
+                        </div>
+                        <div data-bank-detail="bic" hidden>
+                            <dt>BIC</dt>
+                            <dd>
+                                <span id="bankBic"></span>
+                                <button class="copy-bank-detail" type="button" data-copy-target="bankBic"
+                                    aria-label="Copy BIC">Copy</button>
+                            </dd>
+                        </div>
+                        <div data-bank-detail="iban" hidden>
+                            <dt>IBAN</dt>
+                            <dd>
+                                <span id="bankIban"></span>
+                                <button class="copy-bank-detail" type="button" data-copy-target="bankIban"
+                                    aria-label="Copy IBAN">Copy</button>
+                            </dd>
+                        </div>
+                        <div data-bank-detail="accountNumber" hidden>
                             <dt>Account number</dt>
                             <dd>
-                                <span id="usdAccountNumber">211564389297</span>
-                                <button class="copy-bank-detail" type="button" data-copy-target="usdAccountNumber"
+                                <span id="bankAccountNumber"></span>
+                                <button class="copy-bank-detail" type="button" data-copy-target="bankAccountNumber"
                                     aria-label="Copy account number">Copy</button>
                             </dd>
                         </div>
-                        <div>
+                        <div data-bank-detail="sortCode" hidden>
+                            <dt>Sort code</dt>
+                            <dd><span id="bankSortCode"></span></dd>
+                        </div>
+                        <div data-bank-detail="routingNumber" hidden>
                             <dt>Routing number</dt>
                             <dd>
-                                <span id="usdRoutingNumber">101019644</span>
-                                <button class="copy-bank-detail" type="button" data-copy-target="usdRoutingNumber"
+                                <span id="bankRoutingNumber"></span>
+                                <button class="copy-bank-detail" type="button" data-copy-target="bankRoutingNumber"
                                     aria-label="Copy routing number">Copy</button>
                             </dd>
-                        </div>
-                        <div>
-                            <dt>Bank address</dt>
-                            <dd>1801 Main St., Kansas City, MO 64108</dd>
                         </div>
                     </dl>
                     <p class="transfer-note">
@@ -523,18 +597,48 @@
         </div>
     </div>
 
-    <footer class="site-footer">
-        <div class="container footer-wrap">
-            <div>
-                <span class="brand-name footer-brand">Safe Heaven</span>
-                <p>Children Center</p>
+    <footer class="site-footer" aria-labelledby="footer-title">
+        <div class="container footer-top">
+            <div class="footer-brand-block">
+                <a class="footer-brand-link" href="#home" aria-label="Safe Heaven Children Center home">
+                    <img src="./safe-heaven-logo.svg" alt="" />
+                    <span>
+                        <strong id="footer-title">Safe Heaven</strong>
+                        <small>Children Center</small>
+                    </span>
+                </a>
+                <p class="footer-description">A safe, loving home where every child can learn, grow, and imagine a brighter future.</p>
+                <p class="footer-founded">Caring for children since <strong>2017</strong></p>
             </div>
-            <div>
-                <p>Building hope, love, and safe futures for every child.</p>
+
+            <nav class="footer-navigation" aria-label="Footer navigation">
+                <h2>Explore</h2>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About us</a></li>
+                    <li><a href="#impact">Our impact</a></li>
+                    <li><a href="#stories">Stories</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#donate">Donate</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-contact">
+                <h2>Get in touch</h2>
+                <p>Have a question or want to support a child?</p>
+                <a class="footer-contact-link" href="https://wa.me/2348021019617" target="_blank"
+                    rel="noopener noreferrer">
+                    <span class="footer-contact-label">WhatsApp</span>
+                    <span>+234 802 101 9617</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <span class="footer-location">Enugu, Nigeria</span>
             </div>
-            <div>
-                <p>© <span id="year"></span> Safe Heaven Children Center</p>
-            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© 2017 Safe Heaven Children Center</p>
+            <p>Building hope, love, and safe futures for every child.</p>
         </div>
     </footer>
 

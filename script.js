@@ -178,9 +178,27 @@ const mainPage = document.querySelector('.main-page');
 const aboutPage = document.querySelector('.about-page');
 const aboutNavLink = document.querySelector('.nav a[href="#about"]');
 const homeDocumentTitle = document.title;
+let isFirstRouteRender = true;
+
+if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+}
+
+function scrollToPageTop() {
+    const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.documentElement.style.scrollBehavior = previousScrollBehavior;
+}
+
+window.addEventListener('pageshow', () => {
+    window.requestAnimationFrame(scrollToPageTop);
+});
 
 function renderHashRoute() {
     if (!mainPage || !aboutPage) return;
+    const isInitialRender = isFirstRouteRender;
+    isFirstRouteRender = false;
     const isAboutPage = window.location.hash === '#about';
     document.title = isAboutPage ? 'About | Safe Heaven Children Center' : homeDocumentTitle;
     mainPage.hidden = isAboutPage;
@@ -196,6 +214,11 @@ function renderHashRoute() {
         initializeAboutMap();
         if (applyMapMode) applyMapMode('satellite');
         window.requestAnimationFrame(() => window.scrollTo(0, 0));
+        return;
+    }
+
+    if (isInitialRender) {
+        scrollToPageTop();
         return;
     }
 
@@ -258,11 +281,6 @@ if (scrollProgress) {
     updateScrollProgress();
 }
 
-const yearNode = document.getElementById('year');
-if (yearNode) {
-    yearNode.textContent = new Date().getFullYear();
-}
-
 const donateButton = document.querySelector('.donate-btn');
 const modal = document.getElementById('paystackModal');
 const donationForm = document.getElementById('donationForm');
@@ -273,14 +291,51 @@ const currencyInput = document.getElementById('currencyCode');
 const cancelDonation = document.getElementById('cancelDonation');
 const closeModalButton = document.querySelector('.close-modal');
 const paystackPanel = document.getElementById('paystackDonationPanel');
-const usdTransferPanel = document.getElementById('usdTransferPanel');
+const bankTransferPanel = document.getElementById('bankTransferPanel');
 const paymentEyebrow = document.getElementById('payment-eyebrow');
 const paymentTitle = document.getElementById('payment-title');
 const modalDonationAmount = document.getElementById('modalDonationAmount');
-const usdDonationAmount = document.getElementById('usdDonationAmount');
+const transferDonationAmount = document.getElementById('transferDonationAmount');
 const bankCopyStatus = document.getElementById('bankCopyStatus');
-const donationCurrencies = ['NGN', 'USD'];
+const donationCurrencies = ['NGN', 'USD', 'EUR', 'GBP'];
 const paystackCurrencies = ['NGN'];
+const currencySettings = {
+    NGN: { locale: 'en-NG', symbol: '₦' },
+    USD: { locale: 'en-US', symbol: '$' },
+    EUR: { locale: 'en-LU', symbol: '€' },
+    GBP: { locale: 'en-GB', symbol: '£' }
+};
+const bankTransferDetails = {
+    USD: {
+        bankName: { label: 'Bank name', value: 'Lead Bank' },
+        bankAddress: { label: 'Bank address', value: '1801 Main St., Kansas City, MO 64108' },
+        accountNumber: { label: 'Account number', value: '211564389297' },
+        routingNumber: { label: 'Routing number', value: '101019644' }
+    },
+    EUR: {
+        bankName: { label: 'Bank name', value: 'Banking Circle S.A.' },
+        bankAddress: { label: 'Bank address', value: '2 Boulevard de la Foire, L-1528 Luxembourg' },
+        bic: { label: 'BIC', value: 'BCIRLULL' },
+        iban: { label: 'IBAN', value: 'LU974080000048468700' }
+    },
+    GBP: {
+        beneficiary: { label: 'Beneficiary name', value: 'Bridge Building S.A.' },
+        bankName: { label: 'Bank name', value: 'Banking Circle S.A.' },
+        bankAddress: { label: 'Bank address', value: '2 Boulevard de la Foire, L-1528 Luxembourg' },
+        accountNumber: { label: 'Account number', value: '75784549' },
+        sortCode: { label: 'Sort code', value: '608382' }
+    }
+};
+const bankDetailElementIds = {
+    beneficiary: 'bankBeneficiary',
+    bankName: 'bankName',
+    bankAddress: 'bankAddress',
+    bic: 'bankBic',
+    iban: 'bankIban',
+    accountNumber: 'bankAccountNumber',
+    sortCode: 'bankSortCode',
+    routingNumber: 'bankRoutingNumber'
+};
 let modalReturnFocus = null;
 
 function normalizeCurrency(value) {
@@ -295,7 +350,7 @@ function getSelectedDonationCurrency() {
 function formatDonationAmount(currency) {
     const amount = Number(amountInput?.value || 0);
     if (!Number.isFinite(amount) || amount <= 0) return 'Choose any amount';
-    return new Intl.NumberFormat(currency === 'USD' ? 'en-US' : 'en-NG', {
+    return new Intl.NumberFormat(currencySettings[currency].locale, {
         style: 'currency',
         currency,
         maximumFractionDigits: 2
@@ -306,26 +361,43 @@ function updateDonationAmountSummary() {
     const currency = getSelectedDonationCurrency();
     const formattedAmount = formatDonationAmount(currency);
     if (modalDonationAmount) modalDonationAmount.value = formattedAmount;
-    if (usdDonationAmount) usdDonationAmount.textContent = formattedAmount;
+    if (transferDonationAmount) transferDonationAmount.textContent = formattedAmount;
+}
+
+function updateBankTransferDetails(currency) {
+    if (!bankTransferPanel) return;
+    const details = bankTransferDetails[currency] || {};
+
+    bankTransferPanel.querySelectorAll('[data-bank-detail]').forEach((row) => {
+        const detail = details[row.dataset.bankDetail];
+        row.hidden = !detail;
+        if (!detail) return;
+
+        row.querySelector('dt').textContent = detail.label;
+        row.querySelector(`#${bankDetailElementIds[row.dataset.bankDetail]}`).textContent = detail.value;
+    });
 }
 
 function updateDonationCurrency() {
     const currency = getSelectedDonationCurrency();
     if (donationCurrencySelect) donationCurrencySelect.value = currency;
     if (currencyInput) currencyInput.value = currency;
-    if (currencySymbol) currencySymbol.textContent = currency === 'USD' ? '$' : '₦';
+    if (currencySymbol) currencySymbol.textContent = currencySettings[currency].symbol;
     if (donateButton) {
-        donateButton.textContent = currency === 'USD' ? 'View USD transfer details' : 'Donate Today';
+        donateButton.textContent = paystackCurrencies.includes(currency)
+            ? 'Donate Today'
+            : `View ${currency} transfer details`;
     }
     updateDonationAmountSummary();
 }
 
 function setDonationModalMode(currency) {
-    const isUsd = currency === 'USD';
-    if (paystackPanel) paystackPanel.hidden = isUsd;
-    if (usdTransferPanel) usdTransferPanel.hidden = !isUsd;
-    if (paymentEyebrow) paymentEyebrow.textContent = isUsd ? 'USD bank transfer' : 'Secure donation';
-    if (paymentTitle) paymentTitle.textContent = isUsd ? 'Your transfer details' : 'Complete your donation';
+    const isBankTransfer = !paystackCurrencies.includes(currency);
+    if (paystackPanel) paystackPanel.hidden = isBankTransfer;
+    if (bankTransferPanel) bankTransferPanel.hidden = !isBankTransfer;
+    if (paymentEyebrow) paymentEyebrow.textContent = isBankTransfer ? `${currency} bank transfer` : 'Secure donation';
+    if (paymentTitle) paymentTitle.textContent = isBankTransfer ? 'Your transfer details' : 'Complete your donation';
+    if (isBankTransfer) updateBankTransferDetails(currency);
     if (bankCopyStatus) bankCopyStatus.textContent = '';
     updateDonationAmountSummary();
 }
@@ -409,8 +481,8 @@ if (modal) {
     });
 }
 
-if (usdTransferPanel) {
-    usdTransferPanel.addEventListener('click', async (event) => {
+if (bankTransferPanel) {
+    bankTransferPanel.addEventListener('click', async (event) => {
         if (!(event.target instanceof Element)) return;
         const copyButton = event.target.closest('[data-copy-target]');
         if (!copyButton) return;
@@ -459,7 +531,7 @@ if (donationForm) {
         }
 
         if (!paystackCurrencies.includes(currency)) {
-            alert('For USD donations, use the bank transfer details shown in the USD donation option.');
+            alert(`For ${currency} donations, use the bank transfer details shown in the ${currency} donation option.`);
             return;
         }
 
@@ -523,6 +595,78 @@ if (currencyInput) {
 
 updateDonationCurrency();
 setModalState(false);
+
+const campaignModal = document.getElementById('campaignModal');
+const campaignReadMoreButton = document.querySelector('.campaign-read-more');
+const campaignDonateLink = document.querySelector('.campaign-donate-link');
+const campaignCloseButton = document.querySelector('.campaign-modal-close');
+let campaignReturnFocus = null;
+
+function openCampaignModal() {
+    if (!campaignModal) return;
+    campaignReturnFocus = document.activeElement;
+    campaignModal.hidden = false;
+    campaignModal.inert = false;
+    campaignModal.classList.add('is-open');
+    campaignModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(() => campaignCloseButton?.focus());
+}
+
+function closeCampaignModal(restoreFocus = true) {
+    if (!campaignModal) return;
+    campaignModal.classList.remove('is-open');
+    campaignModal.inert = true;
+    campaignModal.hidden = true;
+    campaignModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (restoreFocus && campaignReturnFocus instanceof HTMLElement) {
+        campaignReturnFocus.focus();
+    }
+    campaignReturnFocus = null;
+}
+
+if (campaignReadMoreButton) {
+    campaignReadMoreButton.addEventListener('click', openCampaignModal);
+}
+
+if (campaignDonateLink) {
+    campaignDonateLink.addEventListener('click', () => closeCampaignModal(false));
+}
+
+if (campaignModal) {
+    campaignModal.addEventListener('click', (event) => {
+        if (event.target instanceof Element && event.target.closest('[data-campaign-close]')) {
+            closeCampaignModal();
+        }
+    });
+
+    campaignModal.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeCampaignModal();
+            return;
+        }
+
+        if (event.key !== 'Tab') return;
+        const focusableElements = Array.from(campaignModal.querySelectorAll(
+            'button:not([disabled]), a[href]'
+        )).filter((element) => !element.closest('[hidden]'));
+        if (focusableElements.length === 0) {
+            event.preventDefault();
+            return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        if (event.shiftKey && document.activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+            event.preventDefault();
+            firstElement.focus();
+        }
+    });
+}
 
 const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
 const galleryPrev = document.querySelector('.gallery-prev');

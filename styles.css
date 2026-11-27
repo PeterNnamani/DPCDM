@@ -327,20 +327,15 @@ button {
 .card-image-wrap {
     position: relative;
     overflow: hidden;
+    background: #174721;
 }
 
 .card-image-wrap img {
     width: 100%;
-    height: clamp(220px, 30vw, 340px);
-    object-fit: cover;
-    object-position: center 42%;
+    height: auto;
+    aspect-ratio: 404 / 296;
+    object-fit: contain;
     filter: saturate(1.08) contrast(1.03);
-    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.hero-card:hover .card-image-wrap img,
-.hero-card:focus-within .card-image-wrap img {
-    transform: scale(1.04);
 }
 
 .card-info {
@@ -368,6 +363,34 @@ button {
 .card-info p {
     margin: 0;
     color: rgba(255, 255, 255, 0.8);
+}
+
+.campaign-cta {
+    width: 100%;
+    margin-top: 0.85rem;
+}
+
+.campaign-deadline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    background: rgba(15, 20, 15, 0.28);
+}
+
+.campaign-deadline span {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.68rem;
+}
+
+.campaign-deadline strong {
+    color: #ffe2b2;
+    font-size: 0.76rem;
+    text-align: right;
 }
 
 .progress-box {
@@ -1356,6 +1379,267 @@ section {
     margin-top: 0.5rem;
 }
 
+.campaign-modal {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(0.5rem, 3vw, 2rem);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.campaign-modal[hidden] {
+    display: none !important;
+}
+
+.campaign-modal.is-open {
+    display: flex;
+}
+
+.campaign-modal-backdrop {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: rgba(20, 24, 21, 0.48);
+    backdrop-filter: blur(12px) saturate(0.78);
+    animation: campaign-backdrop-enter 0.35s ease both;
+}
+
+.campaign-dialog {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(1020px, 100%);
+    max-height: min(92dvh, 900px);
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 26px;
+    background: #fffaf2;
+    box-shadow: 0 34px 100px rgba(8, 12, 8, 0.5);
+    animation: campaign-dialog-enter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transform-style: preserve-3d;
+}
+
+.campaign-story-visual {
+    position: relative;
+    display: flex;
+    min-height: 270px;
+    align-items: flex-end;
+    margin: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #24352b;
+}
+
+.campaign-story-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+    animation: campaign-photo-drift 24s ease-in-out infinite alternate;
+}
+
+.campaign-story-visual::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20, 17, 13, 0.82), rgba(20, 17, 13, 0.36) 72%, rgba(20, 17, 13, 0.2)),
+        linear-gradient(0deg, rgba(20, 17, 13, 0.55), transparent 70%);
+    content: "";
+}
+
+.campaign-story-heading {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.campaign-story-heading .eyebrow {
+    margin-bottom: 0.65rem;
+}
+
+.campaign-story-heading h2 {
+    max-width: 650px;
+    margin: 0;
+    color: #fffaf2;
+    font: 700 clamp(2rem, 5vw, 3.2rem)/1.08 "Playfair Display", Georgia, serif;
+    text-wrap: balance;
+}
+
+.campaign-image-credit {
+    position: absolute;
+    z-index: 2;
+    right: 1rem;
+    bottom: 0.8rem;
+    max-width: 42%;
+    margin: 0;
+    color: rgba(255, 250, 242, 0.78);
+    font-size: 0.62rem;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.campaign-image-credit a {
+    color: #ffe2b2;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.campaign-modal-close {
+    position: absolute;
+    z-index: 3;
+    top: 0.8rem;
+    right: 0.8rem;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    color: #fffaf2;
+    background: rgba(24, 21, 17, 0.56);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.campaign-modal-close:hover,
+.campaign-modal-close:focus-visible {
+    background: rgba(24, 21, 17, 0.88);
+    transform: rotate(90deg);
+}
+
+.campaign-story-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(230px, 0.75fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    overflow-y: auto;
+    padding: clamp(1.25rem, 3.2vw, 2.25rem);
+}
+
+.campaign-story-copy h3,
+.campaign-goal-card h3 {
+    margin: 0 0 0.8rem;
+    color: var(--secondary);
+    font: 700 1.45rem/1.2 "Playfair Display", Georgia, serif;
+}
+
+.campaign-story-copy p {
+    margin: 0 0 0.8rem;
+    color: #625247;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.campaign-story-copy p strong {
+    color: #754c30;
+}
+
+.campaign-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.85rem;
+    margin-top: 1.15rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(81, 55, 43, 0.12);
+    font-size: 0.7rem;
+}
+
+.campaign-sources span {
+    flex-basis: 100%;
+    color: #857365;
+    font-weight: 800;
+}
+
+.campaign-sources a {
+    color: #774a2e;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.campaign-goal-card {
+    align-self: stretch;
+    padding: 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    color: #fff8ef;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(217, 168, 101, 0.24), transparent 13rem),
+        linear-gradient(145deg, #302116, #26382c);
+    box-shadow: 0 16px 38px rgba(36, 23, 15, 0.16);
+}
+
+.campaign-goal-card .eyebrow {
+    margin-bottom: 0.55rem;
+}
+
+.campaign-goal-card h3 {
+    margin-bottom: 0.55rem;
+    color: #fffaf2;
+}
+
+.campaign-goal-card > p:not(.eyebrow) {
+    margin: 0;
+    color: rgba(255, 248, 239, 0.8);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.campaign-goal-date {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1.15rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.campaign-goal-date span {
+    color: rgba(255, 248, 239, 0.67);
+    font-size: 0.68rem;
+}
+
+.campaign-goal-date strong {
+    color: #ffe2b2;
+    font-size: 0.9rem;
+}
+
+.campaign-goal-card .campaign-giving-note {
+    margin-top: 0.75rem;
+    font-size: 0.72rem;
+}
+
+.campaign-donate-link {
+    width: 100%;
+    margin-top: 1.15rem;
+    text-align: center;
+}
+
+@keyframes campaign-backdrop-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes campaign-photo-drift {
+    from { transform: scale(1.04) translate3d(-0.4%, 0, 0); }
+    to { transform: scale(1.13) translate3d(0.8%, -0.4%, 0); }
+}
+
+@keyframes campaign-dialog-enter {
+    from { opacity: 0; transform: perspective(1400px) translateY(28px) rotateX(5deg) scale(0.97); }
+    to { opacity: 1; transform: perspective(1400px) translateY(0) rotateX(0) scale(1); }
+}
+
 .paystack-modal {
     position: fixed;
     inset: 0;
@@ -1644,6 +1928,62 @@ section {
 }
 
 @media (max-width: 560px) {
+    .campaign-modal {
+        padding: 0.35rem;
+    }
+
+    .campaign-dialog {
+        max-height: calc(100dvh - 0.7rem);
+        border-radius: 18px;
+    }
+
+    .campaign-story-visual {
+        min-height: 230px;
+    }
+
+    .campaign-story-heading {
+        max-width: 100%;
+        padding: 1.1rem;
+    }
+
+    .campaign-story-heading .eyebrow {
+        max-width: 78%;
+        font-size: 0.58rem;
+    }
+
+    .campaign-story-heading h2 {
+        max-width: 88%;
+        font-size: clamp(1.65rem, 8vw, 2.25rem);
+    }
+
+    .campaign-image-credit {
+        right: 0.7rem;
+        bottom: 0.55rem;
+        max-width: 55%;
+        font-size: 0.53rem;
+    }
+
+    .campaign-modal-close {
+        top: 0.55rem;
+        right: 0.55rem;
+        width: 38px;
+        height: 38px;
+    }
+
+    .campaign-story-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.1rem;
+    }
+
+    .campaign-story-copy h3 {
+        font-size: 1.25rem;
+    }
+
+    .campaign-story-copy p {
+        font-size: 0.82rem;
+    }
+
     .paystack-modal-card {
         width: calc(100% - 1rem);
         max-height: calc(100dvh - 1rem);
@@ -1679,21 +2019,166 @@ section {
 }
 
 .site-footer {
-    padding: 1.5rem 0 2rem;
-    background: #ebe0d3;
-    border-top: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 0 1.25rem;
+    color: #f7f0e8;
+    background:
+        radial-gradient(ellipse at 82% 0%, rgba(168, 111, 69, 0.22), transparent 34rem),
+        linear-gradient(135deg, #241710, #302116 58%, #24352b);
 }
 
-.footer-wrap {
+.footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(150px, 0.7fr) minmax(220px, 0.9fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-bottom: 3rem;
+}
+
+.footer-brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.footer-brand-link img {
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.footer-brand-link strong,
+.footer-brand-link small {
+    display: block;
+}
+
+.footer-brand-link strong {
+    color: #fffaf3;
+    font-size: 1rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.footer-brand-link small {
+    margin-top: 0.1rem;
+    color: #d3b99f;
+    font-size: 0.72rem;
+}
+
+.footer-description {
+    max-width: 360px;
+    margin: 1.2rem 0 0.9rem;
+    color: rgba(247, 240, 232, 0.76);
+    font-size: 0.9rem;
+}
+
+.footer-founded {
+    margin: 0;
+    color: #e8c99e;
+    font-size: 0.78rem;
+}
+
+.footer-founded strong {
+    color: #fff1d7;
+}
+
+.footer-navigation h2,
+.footer-contact h2 {
+    margin: 0 0 1rem;
+    color: #fffaf3;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.footer-navigation ul {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-navigation a {
+    color: rgba(247, 240, 232, 0.72);
+    font-size: 0.84rem;
+    transition: color 0.2s ease;
+}
+
+.footer-navigation a:hover,
+.footer-navigation a:focus-visible {
+    color: #f1d5a5;
+}
+
+.footer-contact > p {
+    margin: 0 0 1rem;
+    color: rgba(247, 240, 232, 0.72);
+    font-size: 0.84rem;
+}
+
+.footer-contact-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.55rem;
+    color: #f1d5a5;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.footer-contact-link:hover,
+.footer-contact-link:focus-visible {
+    color: #fffaf3;
+}
+
+.footer-contact-label {
+    flex-basis: 100%;
+    color: rgba(247, 240, 232, 0.62);
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.footer-location {
+    display: block;
+    margin-top: 1rem;
+    color: rgba(247, 240, 232, 0.62);
+    font-size: 0.78rem;
+}
+
+.footer-bottom {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
-    align-items: center;
-    color: var(--muted);
+    gap: 0.75rem 2rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(247, 240, 232, 0.58);
+    font-size: 0.72rem;
 }
 
-.footer-brand {
-    text-transform: uppercase;
+.footer-bottom p {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .site-footer {
+        padding-top: 3rem;
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.5rem;
+    }
+
+    .footer-brand-block {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
 }
 
 .skip-link {
@@ -1900,19 +2385,6 @@ section {
     font-size: 0.92rem;
 }
 
-.image-credit {
-    margin: 0.75rem auto 0;
-    color: var(--muted);
-    font-size: 0.75rem;
-    text-align: center;
-}
-
-.image-credit a {
-    color: var(--primary-dark);
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-}
-
 @media (max-width: 900px) {
     .tour-stops {
         grid-template-columns: 1fr;
@@ -1954,6 +2426,12 @@ section {
     .depth-scene {
         display: none;
     }
+
+    .campaign-modal-backdrop,
+    .campaign-story-image {
+        animation: none;
+        transform: none;
+    }
 }
 
 @media (max-width: 900px) {
@@ -1988,11 +2466,6 @@ section {
     .topbar .btn {
         width: auto;
         margin-left: auto;
-    }
-
-    .site-footer .footer-wrap {
-        flex-direction: column;
-        align-items: flex-start;
     }
 
     .two-col {
