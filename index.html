@@ -4,27 +4,36 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DPCDM | Orphanage Donation</title>
+    <title>Safe Heaven Children Center | A home for every child</title>
     <meta name="description"
-        content="Support the Divine Power of Christ Deliverance Ministry orphanage outreach with your donation." />
+        content="Help Safe Heaven Children Center provide a safe, loving home, education, and care for children." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap"
         rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="intro-screen" aria-hidden="true">
+        <img src="./safe-heaven-logo.svg" alt="" />
+        <p>Safe Heaven</p>
+        <span>A safe place to grow</span>
+    </div>
+
     <header class="topbar">
         <div class="container nav-wrap">
-            <div class="brand" aria-label="DPCDM home">
-                <img src="./DPCDM%20LOGO.webp" alt="Divine Power of Christ Deliverance Ministry logo" />
+            <a class="brand" href="#home" aria-label="Safe Heaven Children Center home">
+                <img src="./safe-heaven-logo.svg" alt="" />
                 <div>
-                    <span class="brand-name">DPCDM</span>
-                    <small>Divine Power of Christ Deliverance Ministry</small>
+                    <span class="brand-name">Safe Heaven</span>
+                    <small>Children Center</small>
                 </div>
-            </div>
+            </a>
 
             <nav class="nav" aria-label="Main navigation">
                 <a href="#about">About</a>
@@ -38,32 +47,37 @@
         </div>
     </header>
 
-    <main>
-        <section class="hero">
+    <main id="main-content">
+        <div class="main-page" id="home-page">
+        <section class="hero depth-section depth-section--dark" id="home">
+            <div class="depth-scene" aria-hidden="true">
+                <span class="depth-orb"></span>
+                <span class="depth-orbit"></span>
+            </div>
             <div class="container hero-grid">
-                <div class="hero-copy">
-                    <p class="eyebrow">Caring for every child with love</p>
+                <div class="hero-copy reveal">
+                    <p class="eyebrow">A home filled with care</p>
                     <h1>Help build a brighter future for orphaned children.</h1>
                     <p class="lead">
-                        Through the Divine Power of Christ Deliverance Ministry, we provide food,
-                        shelter, education, and hope to vulnerable children who need a safe and
-                        nurturing home.
+                        We provide food, shelter, education, and hope to children who need a safe,
+                        nurturing home—and the steady support to imagine a brighter future.
                     </p>
                     <div class="cta-row">
                         <a class="btn btn-primary" href="#donate">Make a Donation</a>
                         <a class="btn btn-secondary" href="#impact">See Our Impact</a>
                     </div>
-                    <ul class="mini-stats" aria-label="Ministry statistics">
-                        <li><strong>140+</strong><span>Children cared for</span></li>
+                    <ul class="mini-stats" aria-label="Our care at a glance">
+                        <li><strong>537</strong><span>Children supported</span></li>
                         <li><strong>24/7</strong><span>Safe shelter support</span></li>
                         <li><strong>12</strong><span>Care programs active</span></li>
                     </ul>
                 </div>
 
-                <div class="hero-card" aria-label="Donation highlight card">
+                <div class="hero-card reveal" aria-label="Donation highlight card">
                     <div class="card-image-wrap">
-                        <img src="https://i.pinimg.com/736x/4b/56/6f/4b566fce782f1f121079fac8db18b726.jpg"
-                            alt="Children smiling together" />
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%27S_PROJECT_IN_NIGERIA_7.jpg"
+                            alt="Nigerian children receiving school supplies through CEE-HOPE's outreach to schools and orphanages"
+                            fetchpriority="high" decoding="async" />
                     </div>
                     <div class="card-info">
                         <span class="tag">Home of hope</span>
@@ -84,57 +98,63 @@
             </div>
         </section>
 
-        <section class="about" id="about">
-            <div class="container section-head">
-                <p class="eyebrow eyebrow-accent">Who we are</p>
-                <h2>Reaching children with compassion and purpose.</h2>
+        <section class="home-tour depth-section depth-section--dark" aria-labelledby="tour-title">
+            <div class="depth-scene" aria-hidden="true">
+                <span class="depth-orb"></span>
+                <span class="depth-orbit"></span>
             </div>
-            <div class="container about-grid">
-                <div class="about-photo">
-                    <img src="./DPCDM%20LOGO.webp" alt="Divine Power of Christ Deliverance Ministry church logo" />
+            <div class="container">
+                <div class="tour-intro reveal">
+                    <p class="eyebrow">Step inside Safe Heaven</p>
+                    <h2 id="tour-title">A place to feel at home.</h2>
+                    <p>Every corner holds a little more comfort, connection, and room to grow.</p>
                 </div>
-                <div class="about-copy">
-                    <p>
-                        DPCDM is committed to restoring dignity, stability, and hope for orphans and
-                        vulnerable children. We believe every child deserves a loving home, good
-                        nutrition, quality education, and access to healthcare.
-                    </p>
-                    <p>
-                        Your generosity helps us provide daily essentials and long-term care that empowers
-                        children to dream bigger and build a more secure future.
-                    </p>
-                    <div class="check-list">
-                        <span>✔ Safe housing</span>
-                        <span>✔ Nutritious meals</span>
-                        <span>✔ Education support</span>
-                        <span>✔ Medical care</span>
-                    </div>
+                <div class="tour-stops">
+                    <article class="tour-stop reveal">
+                        <span class="tour-number">01 / WELCOME</span>
+                        <h3>A warm welcome</h3>
+                        <p>A caring first hello opens the door to feeling safe, known, and accepted.</p>
+                    </article>
+                    <article class="tour-stop reveal">
+                        <span class="tour-number">02 / TOGETHER</span>
+                        <h3>Room at the table</h3>
+                        <p>Shared meals and everyday moments make space for friendship and belonging.</p>
+                    </article>
+                    <article class="tour-stop reveal">
+                        <span class="tour-number">03 / GROW</span>
+                        <h3>Space to dream</h3>
+                        <p>With care, learning, and encouragement, each child can find their own way forward.</p>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="impact" id="impact">
-            <div class="container section-head">
+        <section class="impact depth-section depth-section--light" id="impact">
+            <div class="depth-scene" aria-hidden="true">
+                <span class="depth-orb"></span>
+                <span class="depth-orbit"></span>
+            </div>
+            <div class="container section-head reveal">
                 <p class="eyebrow eyebrow-accent">Our impact</p>
                 <h2>Turning generosity into lasting care.</h2>
             </div>
             <div class="container cards-grid">
-                <article class="impact-card">
+                <article class="impact-card reveal">
                     <div class="icon-wrap">❤</div>
                     <h3>Safe Homes</h3>
                     <p>We create secure, loving environments where children feel protected and valued.</p>
                 </article>
-                <article class="impact-card">
+                <article class="impact-card reveal">
                     <div class="icon-wrap">🍲</div>
                     <h3>Daily Meals</h3>
                     <p>Nutritious food and hydration support healthy growth, energy, and well-being.</p>
                 </article>
-                <article class="impact-card">
+                <article class="impact-card reveal">
                     <div class="icon-wrap">🎓</div>
                     <h3>Education</h3>
                     <p>School fees, learning materials, and mentoring help children thrive academically.</p>
                 </article>
-                <article class="impact-card">
+                <article class="impact-card reveal">
                     <div class="icon-wrap">🩺</div>
                     <h3>Healthcare</h3>
                     <p>Regular medical attention and wellness support give children the care they deserve.</p>
@@ -142,37 +162,47 @@
             </div>
         </section>
 
-        <section class="stories" id="stories">
-            <div class="container section-head">
+        <section class="stories depth-section depth-section--light" id="stories">
+            <div class="depth-scene" aria-hidden="true">
+                <span class="depth-orb"></span>
+                <span class="depth-orbit"></span>
+            </div>
+            <div class="container section-head reveal">
                 <p class="eyebrow eyebrow-accent">Be the reason</p>
                 <h2>Stories of hope, healing, and belonging.</h2>
             </div>
 
             <div class="container stories-grid">
-                <div class="story-photo large">
-                    <img src="https://i.pinimg.com/1200x/4a/ce/ec/4aceeceb73aebaf9c5b345f1652ff5f6.jpg"
-                        alt="Orphaned children smiling outdoors" />
+                <div class="story-photo large reveal">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%22S_PROJECT_IN_NIGERIA_13.jpg"
+                        alt="Nigerian schoolgirls hold signs advocating education and safety" loading="lazy"
+                        decoding="async" />
                 </div>
-                <div class="story-photo small">
-                    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=80"
-                        alt="Volunteer and child walking together" />
+                <div class="story-photo small reveal">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%27S_PROJECT_IN_NIGERIA_9.jpg"
+                        alt="Nigerian young people participate in a creative activity at a CEE-HOPE workshop"
+                        loading="lazy" decoding="async" />
                 </div>
-                <div class="story-card">
+                <div class="story-card reveal">
                     <p>
-                        “Because of the generous support from our church family, I can now go to school and
+                        “Because of the generous support from people who care, I can now go to school and
                         sleep in a safe place. I feel seen, loved, and hopeful again.”
                     </p>
-                    <strong>— A DPCDM child</strong>
+                    <strong>— A child at Safe Heaven</strong>
                 </div>
             </div>
         </section>
 
-        <section class="gallery" id="gallery">
-            <div class="container section-head">
+        <section class="gallery depth-section depth-section--light" id="gallery">
+            <div class="depth-scene" aria-hidden="true">
+                <span class="depth-orb"></span>
+                <span class="depth-orbit"></span>
+            </div>
+            <div class="container section-head reveal">
                 <p class="eyebrow eyebrow-accent">Gallery</p>
                 <h2>Children in need, cared for with dignity, love, and hope.</h2>
             </div>
-            <div class="container gallery-shell">
+            <div class="container gallery-shell reveal">
                 <div class="gallery-slider" aria-label="Donation gallery carousel">
                     <button class="gallery-arrow gallery-prev" type="button"
                         aria-label="Previous image">&#8249;</button>
@@ -180,57 +210,79 @@
                         <div class="gallery-track">
                             <figure class="gallery-item active">
                                 <img src="https://www.globalgiving.org/pfil/54504/pict_large.jpg"
-                                    alt="Children in Nigeria receiving support and care" />
+                                    alt="Children in Nigeria receiving support and care" loading="lazy"
+                                    decoding="async" />
                             </figure>
                             <figure class="gallery-item next">
-                                <img src="https://i.pinimg.com/1200x/59/86/66/598666c7b70125307bbeeb40a4fb1b80.jpg"
-                                    alt="Nigerian orphaned children in a vulnerable community" />
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%22S_PROJECT_IN_NIGERIA_22.jpg"
+                                    alt="Nigerian children and CEE-HOPE volunteers gather at a child-welfare event"
+                                    loading="lazy" decoding="async" />
                             </figure>
                             <figure class="gallery-item">
                                 <img src="https://www.globalgiving.org/pfil/34686/ph_34686_127109.jpg"
-                                    alt="Nigerian children looking for help and support" />
+                                    alt="Nigerian children looking for help and support" loading="lazy"
+                                    decoding="async" />
                             </figure>
                             <figure class="gallery-item">
-                                <img src="https://edutimesafrica.com/wp-content/uploads/2023/12/out-of-school-children-in-Nigeria-.jpg"
-                                    alt="Out-of-school children in Nigeria needing care" />
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%27S_PROJECT_IN_NIGERIA_3.jpg"
+                                    alt="Nigerian children take part in an outdoor group game at a CEE-HOPE event"
+                                    loading="lazy" decoding="async" />
                             </figure>
                             <figure class="gallery-item">
-                                <img src="https://heartforthepersecuted.org/wp-content/uploads/2024/03/ER1_0948ER1_0948-scaled.jpg"
-                                    alt="African children in need of prayer, care and help" />
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%27S_PROJECT_IN_NIGERIA_12.jpg"
+                                    alt="A CEE-HOPE volunteer gives learning materials to a Nigerian schoolchild"
+                                    loading="lazy" decoding="async" />
                             </figure>
                             <figure class="gallery-item">
-                                <img src="https://images.squarespace-cdn.com/content/v1/5007cda5c4aa2233ff320a67/1406069433962-R2FD0JLJKU0366HI7WJ2/Esther.jpg"
-                                    alt="Young Nigerian child supported through charity" />
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%22S_PROJECT_IN_NIGERIA_13.jpg"
+                                    alt="Nigerian schoolgirls hold signs advocating education and safety" loading="lazy"
+                                    decoding="async" />
                             </figure>
                             <figure class="gallery-item">
                                 <img src="https://www.globalgiving.org/pfil/56271/ph_56271_219614.jpg"
-                                    alt="Children facing hardship in Nigeria" />
+                                    alt="Children facing hardship in Nigeria" loading="lazy" decoding="async" />
                             </figure>
                             <figure class="gallery-item">
-                                <img src="https://th.bing.com/th/id/OIP.90RcOLsMeJvd6BViiY4XjQHaFj?w=201&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
-                                    alt="Children in need of humanitarian care" />
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%27S_PROJECT_IN_NIGERIA_7.jpg"
+                                    alt="Nigerian children hold books after receiving learning materials"
+                                    loading="lazy" decoding="async" />
                             </figure>
                             <figure class="gallery-item">
-                                <img src="https://www.globalgiving.org/pfil/54504/pict_large.jpg"
-                                    alt="Child in need of shelter and hope" />
-                            </figure>
-                            <figure class="gallery-item">
-                                <img src="https://media.premiumtimesng.com/wp-content/files/2019/09/IMG-20190905-WA0006.jpg"
-                                    alt="Nigerian children seeking guidance and care" />
-                            </figure>
-                            <figure class="gallery-item">
-                                <img src="https://www.globalgiving.org/pfil/34686/ph_34686_127109.jpg"
-                                    alt="Children whose lives are being transformed by support" />
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/CEE-HOPE_NIGERIA_FOR_WIKI_LOVES_WOMEN%27S_PROJECT_IN_NIGERIA_9.jpg"
+                                    alt="Nigerian young people participate in a creative activity at a CEE-HOPE workshop"
+                                    loading="lazy" decoding="async" />
                             </figure>
                         </div>
                     </div>
                     <button class="gallery-arrow gallery-next" type="button" aria-label="Next image">&#8250;</button>
                 </div>
+                <p class="image-credit">
+                    Photos by CEE-HOPE:
+                    <a href="https://commons.wikimedia.org/w/index.php?curid=49665994" target="_blank"
+                        rel="noopener noreferrer">playtime</a>,
+                    <a href="https://commons.wikimedia.org/w/index.php?curid=49666002" target="_blank"
+                        rel="noopener noreferrer">books</a>,
+                    <a href="https://commons.wikimedia.org/w/index.php?curid=49666005" target="_blank"
+                        rel="noopener noreferrer">creative workshop</a>,
+                    <a href="https://commons.wikimedia.org/w/index.php?curid=49666007" target="_blank"
+                        rel="noopener noreferrer">school visit</a>,
+                    <a href="https://commons.wikimedia.org/w/index.php?curid=49667764" target="_blank"
+                        rel="noopener noreferrer">education campaign</a>, and
+                    <a href="https://commons.wikimedia.org/w/index.php?curid=49667772" target="_blank"
+                        rel="noopener noreferrer">community event</a>,
+                    via Wikimedia Commons under
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank"
+                        rel="noopener noreferrer">CC BY-SA 4.0</a>.
+                </p>
             </div>
         </section>
 
-        <section class="donate" id="donate">
-            <div class="container donate-wrap">
+        <section class="donate depth-section depth-section--light" id="donate">
+            <div class="depth-scene" aria-hidden="true">
+                <span class="depth-orb"></span>
+                <span class="depth-orbit"></span>
+            </div>
+            <div class="container donate-wrap reveal">
                 <div class="donate-copy">
                     <p class="eyebrow">Give with love</p>
                     <h2>Your support gives orphaned children a future filled with hope.</h2>
@@ -242,7 +294,12 @@
 
                 <div class="donation-box" aria-label="Donation amount">
                     <div class="amount-entry">
-                        <span class="amount-label">Enter donation amount</span>
+                        <label class="donation-currency-label" for="donationCurrency">Donation currency</label>
+                        <select id="donationCurrency" name="donationCurrency">
+                            <option value="NGN">Nigerian naira (NGN)</option>
+                            <option value="USD">US dollar (USD)</option>
+                        </select>
+                        <label class="amount-label" for="donationAmount">Enter donation amount</label>
                         <div class="amount-input-wrap">
                             <span class="currency-symbol">₦</span>
                             <input type="number" id="donationAmount" name="donationAmount" min="1" step="0.01"
@@ -253,67 +310,230 @@
                 </div>
             </div>
         </section>
+        </div>
+
+        <section class="about about-page" id="about" aria-labelledby="about-title" hidden>
+            <div class="about-map-shell">
+                <div class="about-map" id="about-map" role="application" tabindex="0"
+                    aria-label="Interactive map centered on Enugu, Nigeria. Drag to rotate or pan, scroll to zoom, and use the map controls to switch map layers."
+                    aria-describedby="map-instructions"></div>
+            </div>
+            <div class="about-shade" aria-hidden="true"></div>
+            <div class="about-map-controls" role="group" aria-label="Map controls">
+                <div class="map-layer-controls" role="group" aria-label="Map layer">
+                    <button class="map-layer-button" type="button" data-map-mode="street"
+                        aria-pressed="false">Street</button>
+                    <button class="map-layer-button is-active" type="button" data-map-mode="satellite"
+                        aria-pressed="true">Satellite</button>
+                </div>
+                <button class="map-focus-button" id="map-focus-location" type="button">Zoom to location</button>
+                <div class="map-zoom-controls" role="group" aria-label="Zoom map">
+                    <button type="button" data-map-zoom="in" aria-label="Zoom in">+</button>
+                    <button type="button" data-map-zoom="out" aria-label="Zoom out">−</button>
+                </div>
+            </div>
+            <div class="container about-content">
+                <div class="about-copy">
+                    <p class="about-eyebrow reveal">About Safe Heaven</p>
+                    <h2 id="about-title">
+                        <span class="about-title-main reveal">GLOBAL</span>
+                        <span class="about-title-sub reveal">Care has no borders.</span>
+                    </h2>
+                    <p class="about-description reveal">
+                        Founded in 2017, Safe Heaven Children Center provides 537 children with shelter,
+                        food, education, and daily care in Awkunanaw, Enugu.
+                    </p>
+                    <div class="about-facts reveal" aria-label="About the children center">
+                        <div class="about-fact-grid">
+                            <div class="about-fact">
+                                <strong>2017</strong>
+                                <span>Year founded</span>
+                            </div>
+                            <div class="about-fact">
+                                <strong>537</strong>
+                                <span>Children supported</span>
+                            </div>
+                            <div class="about-fact about-fact-location">
+                                <strong>Find us</strong>
+                                <span>One Day Road, Awkunanaw, Idaw River, Enugu North LGA, Enugu State, Nigeria</span>
+                            </div>
+                        </div>
+                        <div class="about-services">
+                            <span class="about-services-label">Care includes</span>
+                            <ul class="care-tags" aria-label="Care provided">
+                                <li>Shelter</li>
+                                <li>Food</li>
+                                <li>Education</li>
+                                <li>Daily care</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <article class="registration-certificate reveal" aria-labelledby="registration-certificate-title">
+                        <header class="certificate-heading">
+                            <span class="certificate-status">Original signed scan</span>
+                            <p class="certificate-kicker">Federal Republic of Nigeria</p>
+                            <h3 id="registration-certificate-title">Certificate of Registration</h3>
+                            <p class="certificate-caption">Registration of Business Names Act, 1962 (No. 151)</p>
+                        </header>
+                        <dl class="certificate-details">
+                            <div>
+                                <dt>Registered name</dt>
+                                <dd>Safe Heaven Children Centre</dd>
+                            </div>
+                            <div>
+                                <dt>Registration number</dt>
+                                <dd>BN563332020</dd>
+                            </div>
+                            <div>
+                                <dt>Registration date</dt>
+                                <dd>2 July 2020</dd>
+                            </div>
+                        </dl>
+                        <figure class="certificate-scan">
+                            <a href="./certificate-of-registration.jpeg" target="_blank" rel="noopener noreferrer"
+                                aria-label="Open the original signed registration certificate in a new tab">
+                                <img src="./certificate-of-registration.jpeg"
+                                    alt="Scanned Nigerian Certificate of Registration for Safe Heaven Children Centre, including its original handwritten signature"
+                                    width="370" height="600" loading="lazy" />
+                            </a>
+                            <figcaption>The original certificate and handwritten signature are shown as supplied.</figcaption>
+                        </figure>
+                        <a class="certificate-download" href="./certificate-of-registration.jpeg"
+                            download="safe-heaven-certificate-of-registration.jpeg">
+                            Download original scan <span aria-hidden="true">↓</span>
+                        </a>
+                    </article>
+                    <a class="about-link reveal" href="#impact">Learn more <span aria-hidden="true">→</span></a>
+                    <p class="map-instructions reveal" id="map-instructions">
+                        Drag to explore <span aria-hidden="true">·</span> Zoom in for place names
+                    </p>
+                    <p class="map-status" id="map-status" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+            <p class="map-attribution">
+                © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
+                · <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
+                · Imagery © <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri, Maxar, Earthstar Geographics, and the GIS User Community</a>
+            </p>
+        </section>
     </main>
 
-    <div class="paystack-modal" id="paystackModal">
+    <div class="paystack-modal" id="paystackModal" aria-hidden="true" inert>
         <div class="paystack-modal-backdrop" data-close-modal="true"></div>
-        <div class="paystack-modal-card" role="dialog" aria-modal="true" aria-labelledby="payment-title">
+        <div class="paystack-modal-card" role="dialog" aria-modal="true" aria-labelledby="payment-title"
+            tabindex="-1">
             <button class="close-modal" type="button" aria-label="Close donation form">×</button>
-            <p class="eyebrow eyebrow-accent">Secure donation</p>
-            <h3 id="payment-title">Complete your donation</h3>
+            <header class="donation-modal-hero">
+                <p class="eyebrow" id="payment-eyebrow">Secure donation</p>
+                <h3 id="payment-title">Complete your donation</h3>
+            </header>
 
-            <form id="donationForm" novalidate>
-                <div class="field-row two-col">
-                    <label>
-                        <span>First name</span>
-                        <input type="text" id="firstName" name="firstName" placeholder="John" />
-                    </label>
-                    <label>
-                        <span>Last name</span>
-                        <input type="text" id="lastName" name="lastName" placeholder="Doe" />
-                    </label>
+            <div class="donation-modal-body">
+                <div class="donation-modal-panel" id="paystackDonationPanel">
+                    <p class="modal-intro">Enter your details to continue with a secure card payment.</p>
+                    <form id="donationForm" novalidate>
+                        <div class="field-row two-col">
+                            <label>
+                                <span>First name</span>
+                                <input type="text" id="firstName" name="firstName" placeholder="John" />
+                            </label>
+                            <label>
+                                <span>Last name</span>
+                                <input type="text" id="lastName" name="lastName" placeholder="Doe" />
+                            </label>
+                        </div>
+
+                        <label>
+                            <span>Email address</span>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                        </label>
+
+                        <div class="field-row two-col">
+                            <label>
+                                <span>Currency</span>
+                                <input type="text" id="currencyCode" name="currencyCode" value="NGN" readonly
+                                    aria-readonly="true" />
+                            </label>
+                            <label>
+                                <span>Amount entered</span>
+                                <input type="text" id="modalDonationAmount" value="" readonly aria-readonly="true" />
+                            </label>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-secondary minor-btn" id="cancelDonation">Cancel</button>
+                            <button type="submit" class="btn btn-primary">Continue to Pay</button>
+                        </div>
+                    </form>
                 </div>
 
-                <label>
-                    <span>Email address</span>
-                    <input type="email" id="email" name="email" placeholder="you@example.com" required />
-                </label>
-
-                <div class="field-row two-col">
-                    <label>
-                        <span>Currency</span>
-                        <input type="text" id="currencyCode" name="currencyCode" value="NGN" readonly
-                            aria-readonly="true" />
-                    </label>
-                    <label>
-                        <span>Amount entered</span>
-                        <input type="text" value="Custom amount" readonly aria-readonly="true" />
-                    </label>
-                </div>
-
-                <div class="modal-actions">
-                    <button type="button" class="btn btn-secondary minor-btn" id="cancelDonation">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Continue to Pay</button>
-                </div>
-            </form>
+                <section class="donation-modal-panel usd-transfer-panel" id="usdTransferPanel" hidden
+                    aria-labelledby="usd-transfer-title">
+                    <h4 id="usd-transfer-title">Send a USD bank transfer</h4>
+                    <p class="modal-intro">
+                        Use your bank's secure transfer service to send your donation in U.S. dollars.
+                    </p>
+                    <div class="transfer-amount">
+                        <span>Your donation</span>
+                        <strong id="usdDonationAmount">Choose any amount</strong>
+                    </div>
+                    <dl class="bank-detail-list">
+                        <div>
+                            <dt>Bank name</dt>
+                            <dd>Lead Bank</dd>
+                        </div>
+                        <div>
+                            <dt>Account number</dt>
+                            <dd>
+                                <span id="usdAccountNumber">211564389297</span>
+                                <button class="copy-bank-detail" type="button" data-copy-target="usdAccountNumber"
+                                    aria-label="Copy account number">Copy</button>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Routing number</dt>
+                            <dd>
+                                <span id="usdRoutingNumber">101019644</span>
+                                <button class="copy-bank-detail" type="button" data-copy-target="usdRoutingNumber"
+                                    aria-label="Copy routing number">Copy</button>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Bank address</dt>
+                            <dd>1801 Main St., Kansas City, MO 64108</dd>
+                        </div>
+                    </dl>
+                    <p class="transfer-note">
+                        This is a manual transfer; donations are not verified automatically on this website.
+                        Please keep your bank's transfer confirmation for your records.
+                    </p>
+                    <p class="copy-status" id="bankCopyStatus" role="status" aria-live="polite"></p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-primary" data-close-modal="true">
+                            Close transfer details
+                        </button>
+                    </div>
+                </section>
+            </div>
         </div>
     </div>
 
     <footer class="site-footer">
         <div class="container footer-wrap">
             <div>
-                <span class="brand-name footer-brand">DPCDM</span>
-                <p>Divine Power of Christ Deliverance Ministry</p>
+                <span class="brand-name footer-brand">Safe Heaven</span>
+                <p>Children Center</p>
             </div>
             <div>
                 <p>Building hope, love, and safe futures for every child.</p>
             </div>
             <div>
-                <p>© <span id="year"></span> DPCDM</p>
+                <p>© <span id="year"></span> Safe Heaven Children Center</p>
             </div>
         </div>
     </footer>
 
+    <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
     <script src="https://js.paystack.co/v1/inline.js"></script>
     <script src="script.js"></script>
 </body>
